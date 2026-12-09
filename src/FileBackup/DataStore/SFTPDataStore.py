@@ -60,7 +60,7 @@ class SFTPDataStore(FileBasedDataStore):
 
         if isinstance(private_key_or_password, Path):
             password = None
-            private_key_file = paramiko.RSAKey.from_private_key_file(str(private_key_or_password))
+            private_key_file = paramiko.PKey.from_path(private_key_or_password)
         else:
             password = private_key_or_password
             private_key_file = None
