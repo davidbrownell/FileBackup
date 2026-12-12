@@ -114,9 +114,13 @@ class SFTPDataStore(FileBasedDataStore):
             try:
                 sftp = ssh.open_sftp()
 
-                sftp.chdir(str(working_dir))
+                this_cls = cls(sftp)
 
-                yield cls(sftp)
+                if working_dir is not None:
+                    this_cls.MakeDirs(working_dir)
+                    this_cls.SetWorkingDir(working_dir)
+
+                yield this_cls
 
             except Exception as ex:
                 if dm.is_debug:
@@ -143,6 +147,7 @@ class SFTPDataStore(FileBasedDataStore):
                         host=host,
                         port=port,
                         username=username,
+                        working_dir=working_dir,
                         error=TextwrapEx.Indent(error, 8, skip_first_line=True),
                         log_filename=(
                             log_filename
